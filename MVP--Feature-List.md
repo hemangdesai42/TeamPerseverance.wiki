@@ -8,6 +8,7 @@ This site will be a clone of the site Goodreads where instead of books the site 
 
 ## 1. Account creation: login, log out, guest user.
      * Users can create an account with username, email, password, name, short bio
+     * Users can register for a new account via register link 
      * Users can login and logout via username and password
      * A non user can try out a demo log in to check out the site
      * When a user logs in they are taken to the home page
