@@ -1,0 +1,100 @@
+= Register
+* As an unregistered and unauthorized user, I want to be able to sign up via a sign-up form.
+   * When I’m on the sign-up page that is at (/register)
+      * I would like to be able to enter my email, username and preferred password on a form.
+      * I would like the website to log me in upon successful completion of the sign-up form.
+   * When I enter invalid data on the sign-up form:
+      * I would like the website to inform me of the validations I failed to pass and 
+        repopulate the form with my valid entries (except my password).
+      * So that I can try again without needing to refill forms I entered valid data into.
+   * Questions:
+      * Will I need to confirm my password? Yes!
+      * Are there any password constraints? Under 20 chars. Include string and number.
+      * What if username or email is already in the database? Enter different email or 
+        username.
+	
+= Log In: 
+* As a user who has logged in, I want to be able to login to the website via a log-in form, 
+  so I can see my personal info and game shelves.
+   * When I am at the login page via (/login)
+      * I would like to be able to enter my credentials which will be my email or username 
+        and password on the form
+      * I would like the website to log me in after filling out my credentials correctly.
+* When I enter invalid credentials on the login page
+      * I would like the site to inform me which error I made whether it be invalid username, 
+        password, or the password not matching the username, thus prompting me to refill the 
+        form with valid credentials.
+
+= Log Out
+* As a user with an account, I want to be able to log out via a clear and easy log-out button 
+  located at the top right of the page. 
+   * While on any page of this site I can log out of my account and redirected to a log-in 
+     page (/login)
+   * By logging out I can keep my information secure
+
+= Demo User
+* As an unregistered user, I want to be able to browse the site without a login via a simple 
+  “continue as guest” button
+   * Where will the button be to continue as a guest? It will be located at the bottom of the 
+     login form
+   * Route: /login-guest
+   * Redirect: /root - once “continue as guest” button is selected
+   * Should the guest user be allowed to select links from the home page to be redirected to 
+     individual game pages? Yes
+   * Should the guest user be allowed to leave reviews on games? No
+   * Should the guest user be allowed to rate games? No
+   * Should the guest user be able to add games to a game shelf? No
+   * If the user tries to leave a review, rate a game, or add games to a shelf what should 
+     happen? The guest user will be asked to login to access these features and directed to 
+     the /login page
+
+= HomePage After Logging In
+* As a user after logging in, I want to see my homepage and my game shelves with all my games listed as a side bar.
+   * Route: (/game/home)
+   * What will be displayed on the center of the homepage for a logged in user? The page will 
+     show a list of games to select from that link out to individual game pages. Redirect: 
+     /game/:id
+   * What will be displayed on the sidebar of the homepage for a logged in user? The users 
+     game shelf with all selected games displayed in their respective categories with the 
+     ability to click into an individual game. Redirect: /game/:id
+   * What will be displayed in the header? Logout button redirecting to /login. Site name 
+     that links back to homepage (/game/home) 
+
+= Individual Game Page
+* As a logged in user I will be able to look up an individual game and see a picture of the 
+  title, name of the game, other information, ratings, and reviews. I would also like to see 
+  the option to add a game to my shelf. The routes for each game page will be /game/:id.
+* If I enter a route that doesn’t exist (e.g. /game/20), I want to be informed that there is 
+  no game on that route.
+
+= Ratings
+* As a logged in user, I want to be able to rate the game.
+* When I'm on the individual game page via the route /game/:id:
+   * I will be able to scroll below the information of the game to see the rating of the game 
+     represented by an image with a percentage rating next to it, that is an average of all 
+     ratings. Here is where I will be able to rate the game and select a percentage via drop 
+     down which will then update the rating based on my input.
+
+= Reviews
+* As a logged in user, I want to be able to review the game.
+* When I'm on the individual game page via the route (/game/:id):
+* I will be able to scroll below the information of the game to see the reviews listed in chronological order. Here is where I will have access to the create, edit, and delete buttons to be able to do these various functions to my reviews.
+* As a logged in user, when I click create I want a text box to appear that allows me to enter a review as well as a submit button to submit the review.
+   * When I enter an invalid review (such as an empty review), I want the site to not submit 
+     the review and to inform me of the invalid review.
+   * When I click on the edit button that is next to a review I made it will redirect me to 
+     the review at /game/review/:id where I will be able to make changes to the review and a 
+     submit button below to submit my changes. If I enter an invalid review I want the site 
+     to not submit and inform me of my error.
+   * When I click on the delete button that will be displayed next to my reviews I will be 
+     able to remove the rating that the delete button refers to. 
+   * I should not be able to edit/delete reviews that I did not make.
+   * I should not be able to make more than 1 review for a game.
+
+= Gameshelf:
+* As an authorized and registered user I want to see three individual shelves with labels: 
+  played, currently playing, wishlist at the homepage after I login at the route 
+  (/game/home). Each shelf should contain a list of games that I had added with the option to 
+  change games in between shelves or remove the games.
+   * When I click on a game, I want to be redirected to the game’s page via (/game/:id).
+
