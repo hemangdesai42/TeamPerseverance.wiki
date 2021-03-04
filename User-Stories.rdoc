@@ -13,7 +13,7 @@
       * What if username or email is already in the database? Enter different email or 
         username.
 	
-= Log In: 
+= Log In
 * As a user who has logged in, I want to be able to login to the website via a log-in form, 
   so I can see my personal info and game shelves.
    * When I am at the login page via (/login)
@@ -91,7 +91,7 @@
    * I should not be able to edit/delete reviews that I did not make.
    * I should not be able to make more than 1 review for a game.
 
-= Gameshelf:
+= Gameshelf
 * As an authorized and registered user I want to see three individual shelves with labels: 
   played, currently playing, wishlist at the homepage after I login at the route 
   (/game/home). Each shelf should contain a list of games that I had added with the option to 
