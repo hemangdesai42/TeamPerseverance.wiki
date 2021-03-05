@@ -25,7 +25,7 @@ This page displays the list of games available, a navbar with login, signup, and
 
      * GET   /
  
-## /home
+## /home/users/:id
 
 Home Page
 
