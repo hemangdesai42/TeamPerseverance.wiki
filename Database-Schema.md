@@ -1,8 +1,65 @@
 https://dbdiagram.io/d/60417082fcdcb6230b22ac9d
----------------------------------------------
-column name	data type	details      |
-id	integer	not null, primary key
-username	string	not null,
-email	string	not null, indexed, unique
-created_at	datetime	not null
-updated-at	datetime	not null
+
+Table Users {
+  id int [pk, increment] // auto-increment
+  name varchar
+  username varchar
+  email email
+  password STRING
+  bio STRING
+}
+
+Table Games {
+  id int [pk, increment]
+  name varchar
+  genre varchar
+  description STRING
+  release_date data
+  platform STRING
+  
+ }
+ 
+Table Reviews {
+  id int [pk, increment]
+  review STRING
+  userId int 
+  gameId int
+  
+}
+
+ENUM ShelfCategories {
+  played 
+  playing 
+  wishlist
+}
+
+Table GamesShelf {
+  id int [pk, increment]
+  category ShelfCategories
+  userId int
+  gameId int
+}
+
+Table Rating {
+  id int [pk, increment]
+  like boolean
+  gameId int
+  userId int
+}
+
+
+
+
+Ref: "Users"."id" < "Reviews"."userId"
+
+Ref: "Games"."id" < "Reviews"."gameId"
+
+Ref: "Users"."id" < "GamesShelf"."userId"
+
+Ref: "GamesShelf"."gameId" < "Games"."id"
+
+
+
+Ref: "Games"."id" < "Rating"."gameId"
+
+Ref: "Users"."id" < "Rating"."userId"
