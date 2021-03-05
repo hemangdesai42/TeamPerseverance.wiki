@@ -30,7 +30,8 @@ https://dbdiagram.io/d/60417082fcdcb6230b22ac9d
 | userId          | int       | not null       |
 | gameId          | int        | not null      |
 
-
+        * userId references user table
+        * gameId references games table
 
 # GamesShelf
 | __Column Name__ | __Data Type__ | __Details__ |
@@ -40,6 +41,8 @@ https://dbdiagram.io/d/60417082fcdcb6230b22ac9d
 | userId          | integer       | not null, unique       |
 | gameId          | integer       | not null, unique      |
 
+        * userId references user table
+        * gameId references games table
 
 # Rating
 | __Column Name__ | __Data Type__ | __Details__ |
@@ -49,18 +52,5 @@ https://dbdiagram.io/d/60417082fcdcb6230b22ac9d
 | gameId          | integer       | not null, unique       |
 | userId          | integer       | not null, unique      |
 
-
-
-Ref: "Users"."id" < "Reviews"."userId"
-
-Ref: "Games"."id" < "Reviews"."gameId"
-
-Ref: "Users"."id" < "GamesShelf"."userId"
-
-Ref: "GamesShelf"."gameId" < "Games"."id"
-
-
-
-Ref: "Games"."id" < "Rating"."gameId"
-
-Ref: "Users"."id" < "Rating"."userId"
+        * userId references user table
+        * gameId references games table
