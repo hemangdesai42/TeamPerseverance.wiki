@@ -31,7 +31,7 @@ Home Page
 
 This page is where a user lands after logging in or signing up which consists of the users gameshelf, a navbar with a logout option, and a list of games available.
 
-     * GET   /home
+     * GET   /home/users/:id
 
 ## /games/:id
 
