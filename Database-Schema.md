@@ -1,6 +1,6 @@
 https://dbdiagram.io/d/60417082fcdcb6230b22ac9d
 
-/***
+
 | __Column Name__ | __Data Type__ | __Details__ |
 |-----------------|---------------|-------------|
 | id              | integer       | not null, primary key       |
@@ -9,7 +9,7 @@ https://dbdiagram.io/d/60417082fcdcb6230b22ac9d
 | email           | email         | not null      |
 | password        | varchar       | not null       |
 | bio             | string        | not null      |
-***/
+
 
 Table Users {
   id int [pk, increment] // auto-increment
