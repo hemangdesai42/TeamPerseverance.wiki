@@ -1,63 +1,53 @@
 https://dbdiagram.io/d/60417082fcdcb6230b22ac9d
 
-
+# Users
 | __Column Name__ | __Data Type__ | __Details__ |
 |-----------------|---------------|-------------|
 | id              | integer       | not null, primary key       |
 | name            | varchar       | not null      |
-| username        | varchar       | not null       |
-| email           | email         | not null      |
+| username        | varchar       | not null, unique       |
+| email           | email         | not null, unique      |
 | password        | varchar       | not null       |
 | bio             | string        | not null      |
 
+# Games
+| __Column Name__ | __Data Type__ | __Details__ |
+|-----------------|---------------|-------------|
+| id              | integer       | not null, primary key       |
+| name            | varchar       | not null      |
+| genre           | varchar       | not null, unique       |
+| description     | string        | not null, unique      |
+| release_date    | date          | not null       |
+| platform        | string        | not null      |
 
-Table Users {
-  id int [pk, increment] // auto-increment
-  name varchar
-  username varchar
-  email email
-  password STRING
-  bio STRING
-}
 
-Table Games {
-  id int [pk, increment]
-  name varchar
-  genre varchar
-  description STRING
-  release_date data
-  platform STRING
-  
- }
- 
-Table Reviews {
-  id int [pk, increment]
-  review STRING
-  userId int 
-  gameId int
-  
-}
 
-ENUM ShelfCategories {
-  played 
-  playing 
-  wishlist
-}
+# Reviews
+| __Column Name__ | __Data Type__ | __Details__ |
+|-----------------|---------------|-------------|
+| id              | integer       | not null, primary key       |
+| review          | STRING       | not null      |
+| userId          | int       | not null       |
+| gameId          | int        | not null      |
 
-Table GamesShelf {
-  id int [pk, increment]
-  category ShelfCategories
-  userId int
-  gameId int
-}
 
-Table Rating {
-  id int [pk, increment]
-  like boolean
-  gameId int
-  userId int
-}
 
+# GamesShelf
+| __Column Name__ | __Data Type__ | __Details__ |
+|-----------------|---------------|-------------|
+| id              | integer       | not null, primary key       |
+| category        | varchar       | not null      |
+| userId          | integer       | not null, unique       |
+| gameId          | integer       | not null, unique      |
+
+
+# Rating
+| __Column Name__ | __Data Type__ | __Details__ |
+|-----------------|---------------|-------------|
+| id              | integer       | not null, primary key       |
+| rating          | integer       | not null      |
+| gameId          | integer       | not null, unique       |
+| userId          | integer       | not null, unique      |
 
 
 
