@@ -15,11 +15,14 @@ This page displays a log-in form:
 Sign-Up Page
 
 This page displays a registration form:
+
      * GET   /signup
+    
      * POST  /signup
 
 ## /
 This page displays the list of games available, a navbar with login, signup, and demo user.
+
      * GET   /
  
 ## /home
@@ -27,6 +30,7 @@ This page displays the list of games available, a navbar with login, signup, and
 Home Page
 
 This page is where a user lands after logging in or signing up which consists of the users gameshelf, a navbar with a logout option, and a list of games available.
+
      * GET   /home
 
 ## /games/:id
@@ -34,6 +38,7 @@ This page is where a user lands after logging in or signing up which consists of
 Game Page
 
 This page is where the specific game is displayed which includes the reviews and ratings below the game information:
+
      * GET        /games/:id
      * POST       /games/:id/reviews
      * PUT/PATCH  /games/:id/reviews/:id
