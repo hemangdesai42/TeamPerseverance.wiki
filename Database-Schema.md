@@ -14,9 +14,9 @@ https://dbdiagram.io/d/60417082fcdcb6230b22ac9d
 | __Column Name__ | __Data Type__ | __Details__ |
 |-----------------|---------------|-------------|
 | id              | integer       | not null, primary key       |
-| name            | varchar       | not null      |
-| genre           | varchar       | not null, unique       |
-| description     | string        | not null, unique      |
+| name            | varchar       | not null, unique      |
+| genre           | varchar       | not null       |
+| description     | string        | not null      |
 | release_date    | date          | not null       |
 | platform        | string        | not null      |
 
